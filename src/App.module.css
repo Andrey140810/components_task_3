@@ -1,0 +1,60 @@
+.app {
+	margin: 0 auto;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 550px;
+	min-width: 250px;
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-container {
+	width: 100%;
+}
+
+.input {
+	width: 100%;
+	border: 1px solid gray;
+	border-radius: 10px;
+	height: 35px;
+	font-size: 22px;
+}
+
+.input-result {
+	width: 100%;
+	border: 1px solid gray;
+	border-radius: 10px;
+	height: 35px;
+	color: green;
+	font-size: 22px;
+}
+
+.container-button-number {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.button-number {
+	background-color: rgb(215, 215, 214);
+}
+
+.container-button-number :last-child {
+	grid-column: span 3;
+}
+
+.container-button-action {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.button-action {
+	background-color: rgb(215, 215, 214);
+}
+
+.container-button-action :last-child {
+	grid-column: span 3;
+}
