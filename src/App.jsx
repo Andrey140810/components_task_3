@@ -7,7 +7,27 @@ function App() {
   const [operand2, setOperand2] = useState('')
   const [result, setResult] = useState(false)
 
-  const NUMS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
+//   const NUMS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
+
+  const buttons = [
+	{type: 'number', value: '1'},
+	{type: 'number', value: '2'},
+	{type: 'number', value: '3'},
+	{type: 'number', value: '4'},
+	{type: 'number', value: '5'},
+	{type: 'number', value: '6'},
+	{type: 'number', value: '7'},
+	{type: 'number', value: '8'},
+	{type: 'number', value: '9'},
+	{type: 'number', value: '0'},
+	{type: 'operation', value: '+'},
+	{type: 'operation', value: '-'},
+	{type: 'clear', value: 'C'},
+	{type: 'equals', value: '='},
+  ]
+
+  const numberButtons = buttons.filter(button => button.type === 'number')
+  const actionButtons = buttons.filter(button => ['operation', 'clear', 'equals'].includes(button.type))
 
 	function clickButtonNumber(num) {
 		setResult(false)
@@ -51,6 +71,18 @@ function App() {
 		}
 	}
 
+	function handleAction(value) {
+		if (value === 'C') {
+			resetValue()
+		} else if (value === '+') {
+			additionNumber()
+		} else if (value === '-') {
+			substractionNumber()
+		} else if (value === '=') {
+			resultAction()
+		}
+	}
+
   return (
     <>
 		<div className={styles.app}>
@@ -58,15 +90,14 @@ function App() {
 				<input className={result ? styles['input-result'] : styles.input} type="text" readOnly value={operand1 + operator + operand2} />
 			</div>
 			<div className={styles['container-button-number']}>
-				{NUMS.map((num, index) =>
-					<button onClick={() => clickButtonNumber(num)} key={index} className={styles['button-number']}>{num}</button>
+				{numberButtons.map((button, index) =>
+					<button onClick={() => clickButtonNumber(button.value)} key={index} className={styles['button-number']}>{button.value}</button>
 				)}
 			</div>
 			<div className={styles['container-button-action']}>
-				<button onClick={resetValue} className={styles['button-action']}>c</button>
-				<button onClick={additionNumber} className={styles['button-action']}>+</button>
-				<button onClick={substractionNumber} className={styles['button-action']}>-</button>
-				<button onClick={resultAction} className={styles['button-action']}>=</button>
+				{actionButtons.map((button, index) =>
+					<button onClick={() => handleAction(button.value)} key={index} className={styles['button-action']}>{button.value}</button>
+				)}
 			</div>
 		</div>
     </>
