@@ -39,6 +39,7 @@
 
 .button-number {
 	background-color: rgb(215, 215, 214);
+	font-size: 20px;
 }
 
 .container-button-number :last-child {
@@ -53,8 +54,5 @@
 
 .button-action {
 	background-color: rgb(215, 215, 214);
-}
-
-.container-button-action :last-child {
-	grid-column: span 3;
+	font-size: 20px;
 }

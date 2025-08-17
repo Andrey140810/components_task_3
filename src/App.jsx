@@ -7,8 +7,6 @@ function App() {
   const [operand2, setOperand2] = useState('')
   const [result, setResult] = useState(false)
 
-//   const NUMS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
-
   const buttons = [
 	{type: 'number', value: '1'},
 	{type: 'number', value: '2'},
@@ -22,6 +20,8 @@ function App() {
 	{type: 'number', value: '0'},
 	{type: 'operation', value: '+'},
 	{type: 'operation', value: '-'},
+	{type: 'operation', value: '*'},
+	{type: 'operation', value: '/'},
 	{type: 'clear', value: 'C'},
 	{type: 'equals', value: '='},
   ]
@@ -55,6 +55,16 @@ function App() {
 		setOperator('-')
 	}
 
+	function multiplyNumber() {
+		setResult()
+		setOperator('*')
+	}
+
+	function divideNumber() {
+		setResult()
+		setOperator('/')
+	}
+
 	function resultAction() {
 		if (operator && operand2 !== '') {
 			if (operator === '+') {
@@ -64,6 +74,16 @@ function App() {
 				setResult(true)
 			} else if (operator === '-') {
 				setOperand1(String(Number(operand1) - Number(operand2)))
+				setOperand2('')
+				setOperator('')
+				setResult(true)
+			} else if (operator === '*') {
+				setOperand1(String(Number(operand1) * Number(operand2)))
+				setOperand2('')
+				setOperator('')
+				setResult(true)
+			} else if (operator === '/') {
+				setOperand1(String(Number(operand1) / Number(operand2)))
 				setOperand2('')
 				setOperator('')
 				setResult(true)
@@ -80,6 +100,10 @@ function App() {
 			substractionNumber()
 		} else if (value === '=') {
 			resultAction()
+		} else if (value === '*') {
+			multiplyNumber()
+		} else if (value === '/') {
+			divideNumber()
 		}
 	}
 
