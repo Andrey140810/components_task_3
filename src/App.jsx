@@ -56,54 +56,82 @@ function App() {
 	}
 
 	function multiplyNumber() {
-		setResult()
+		setResult(false)
 		setOperator('*')
 	}
 
 	function divideNumber() {
-		setResult()
+		setResult(false)
 		setOperator('/')
+	}
+
+	function resultAdd() {
+		setOperand1(String(Number(operand1) + Number(operand2)))
+		setOperand2('')
+		setOperator('')
+		setResult(true)
+	}
+
+	function resultSub() {
+		setOperand1(String(Number(operand1) - Number(operand2)))
+		setOperand2('')
+		setOperator('')
+		setResult(true)
+	}
+
+	function resultMply() {
+		setOperand1(String(Number(operand1) * Number(operand2)))
+		setOperand2('')
+		setOperator('')
+		setResult(true)
+	}
+
+	function resultDiv() {
+		setOperand1(String(Number(operand1) / Number(operand2)))
+		setOperand2('')
+		setOperator('')
+		setResult(true)
 	}
 
 	function resultAction() {
 		if (operator && operand2 !== '') {
-			if (operator === '+') {
-				setOperand1(String(Number(operand1) + Number(operand2)))
-				setOperand2('')
-				setOperator('')
-				setResult(true)
-			} else if (operator === '-') {
-				setOperand1(String(Number(operand1) - Number(operand2)))
-				setOperand2('')
-				setOperator('')
-				setResult(true)
-			} else if (operator === '*') {
-				setOperand1(String(Number(operand1) * Number(operand2)))
-				setOperand2('')
-				setOperator('')
-				setResult(true)
-			} else if (operator === '/') {
-				setOperand1(String(Number(operand1) / Number(operand2)))
-				setOperand2('')
-				setOperator('')
-				setResult(true)
+			switch(operator) {
+				case '+':
+					resultAdd();
+					break;
+				case '-':
+					resultSub();
+					break;
+				case '*':
+					resultMply();
+					break;
+				case '/':
+					resultDiv()
+					break;
 			}
 		}
 	}
 
 	function handleAction(value) {
-		if (value === 'C') {
-			resetValue()
-		} else if (value === '+') {
-			additionNumber()
-		} else if (value === '-') {
-			substractionNumber()
-		} else if (value === '=') {
-			resultAction()
-		} else if (value === '*') {
-			multiplyNumber()
-		} else if (value === '/') {
-			divideNumber()
+		switch (value) {
+			case 'C':
+				resetValue();
+				break;
+			case '+':
+				additionNumber();
+				break;
+			case '-':
+				substractionNumber();
+				break;
+			case '=':
+				resultAction();
+				break;
+			case '*':
+				multiplyNumber();
+				break;
+			case '/':
+				divideNumber();
+				break;
 		}
 	}
 
